@@ -10,7 +10,7 @@ resolution-markers = [
 
 [[package]]
 name = "a2a-sdk"
-version = "1.2.2"
+version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "culsans", marker = "python_full_version < '3.13'" },
@@ -22,9 +22,9 @@ dependencies = [
     { name = "protobuf" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a8/35/55b15fd6467ed4e40860badd5fd2040dd4612f879c98a9c196f5ee4349c9/a2a_sdk-1.2.2.tar.gz", hash = "sha256:09be001a90fae9634d54041471feca1014201ec22f7107f0883309a2b4027a15", size = 431163, upload-time = "2026-10-05T09:50:44.569Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/3d/215dbe548f197c3d87dcb334569c5e0c16219e546e767966e234e7f5d377/a2a_sdk-1.4.0.tar.gz", hash = "sha256:14f642a58374badc9054b668fd9bc0915eb4a60454a35854de7712f852e45770", size = 466558, upload-time = "2026-11-30T11:00:58.135Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/ce/1f00b7f1cd5691b78045e495d7c46af810557414695cf68b1847e2b5e25d/a2a_sdk-1.2.2-py3-none-any.whl", hash = "sha256:f2aa9692f3e3034f58ebff501e091d43affa416878c734fd63016ae0b8ea8c66", size = 275972, upload-time = "2026-10-05T09:50:42.784Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/d3/e5b1e3ccd8e1ed8a6ac4be5ae585ce16df4b5a77cccc5955f04539e2f839/a2a_sdk-1.4.0-py3-none-any.whl", hash = "sha256:9b814f6bc62b62de044f4c38342b2ed024fa2eac288bf2f1006194657ebcce3e", size = 310052, upload-time = "2026-11-30T11:00:56.647Z" },
 ]
 
 [package.optional-dependencies]
@@ -869,7 +869,7 @@ wheels = [
 
 [[package]]
 name = "kynomesh"
-version = "0.1.2"
+version = "0.1.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "a2a-sdk", extra = ["grpc", "http-server"] },
@@ -879,9 +879,9 @@ dependencies = [
     { name = "rfc8785" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b4/c7/354e928677d7c9b2cd82b619da67fe87ce570358532d92622771b976fdd3/kynomesh-0.1.2.tar.gz", hash = "sha256:dd1ee734e017252eb75fa492fd00ab5b241136bdad97d9beb11463a5ae3f3f47", size = 126223, upload-time = "2026-10-13T01:45:46.755Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d2/5a/b65709d571aa3d8dc1ebf85d8f926330ec8fb70a5a36e27bdb59af42df16/kynomesh-0.1.3.tar.gz", hash = "sha256:6f9e0167ebc30cf13fd5d79cb9914db8ac2a87f5e10bffcb5e3e8a9b20e3bd4b", size = 131829, upload-time = "2026-12-07T03:50:56.633Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/36/4c9804b2633ca90d5f0ac79260af7df6d23b8d59b8dafa5b2b130fd6bb7f/kynomesh-0.1.2-py3-none-any.whl", hash = "sha256:0a4751c959eaeee596aa8e2f8c6dc77b7d387d93377bdc0bbb0be850aeb2924a", size = 29800, upload-time = "2026-10-13T01:45:45.632Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/3d/c5c3c8b282ca41aaab497c5cd73f2c19d498737b696dfbe7d8d9f789754e/kynomesh-0.1.3-py3-none-any.whl", hash = "sha256:52642b02c774ea9bf799a5a08d3ee1383aa7f06b2ccc5ca5e708fcca2823092b", size = 30226, upload-time = "2026-12-07T03:50:55.886Z" },
 ]
 
 [[package]]
@@ -902,7 +902,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "claude-agent-sdk", specifier = ">=0.2" },
-    { name = "kynomesh", specifier = ">=0.1.2" },
+    { name = "kynomesh", specifier = ">=0.1.3" },
 ]
 
 [package.metadata.requires-dev]

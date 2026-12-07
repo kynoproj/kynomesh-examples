@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A LangGraph supervisor with two worker agents on Kynomesh"
 requires-python = ">=3.10"
 dependencies = [
-    "kynomesh>=0.1.2",
+    "kynomesh>=0.1.3",
     "langchain>=1.0",
     "langgraph>=1.0",
     "langchain-openai>=0.3",
