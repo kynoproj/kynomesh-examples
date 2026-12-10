@@ -21,6 +21,7 @@ flowchart LR
 | `src/travel/supervisor.py`             | Builds one `ask_<peer>` tool per worker, and the prompt's worker list, from those cards.                                          |
 | `src/travel/workers.py`                | The roles this image _can_ run: `flights`, `hotels`, `weather` (stub tools, no external APIs) and the extra skills they can gain. |
 | `src/travel/main.py`                   | `--role planner` or a worker role. The manifest decides which workers exist.                                                      |
+| `src/travel/tracing.py`                | Opt-in OpenTelemetry: installs a2a-sdk's `OpenTelemetryPlugin` when `OTEL_EXPORTER_OTLP_ENDPOINT` is set.                         |
 | `manifests/agentset.yaml`              | Planner + `flights` + `hotels`, with `driftReload` on.                                                                            |
 | `manifests/agentset-with-weather.yaml` | The same plus `weather`.                                                                                                          |
 
@@ -29,6 +30,11 @@ flowchart LR
 - **Peers come from the topology.** With `pattern: Supervisor`, Kynomesh gives
   the entry agent a peer list of every other agent. The SDK reads it once per
   process, so the planner's worker set is fixed until its pod restarts.
+- **Tracing is opt-in.** The manifests point the broker and agent containers at
+  an OTLP collector (`http://jaeger:4318`). `travel.tracing` installs the
+  OpenTelemetry plugin before the server starts and before the planner discovers
+  its workers, so one trace follows a request from the broker through the planner
+  to each worker. With no endpoint set (a worker run locally), tracing stays off.
 - **Drift reload covers changed cards.** If a worker's `AgentCard` changes (for
   example it gains a skill), `driftReload` restarts the pods holding the stale
   card, and the planner rebuilds its tools from the new one. This is not instant

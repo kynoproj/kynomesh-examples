@@ -22,6 +22,7 @@ from travel.cards import supervisor_card, worker_card
 from travel.discovery import discover_workers
 from travel.executor import LangGraphExecutor
 from travel.peers import ask_peer
+from travel.tracing import setup_tracing
 from travel.workers import EXTRA_SKILLS_ENV, WORKERS, extra_tools, with_extra_skills
 
 logging.basicConfig(level=logging.INFO)
@@ -48,6 +49,7 @@ def build_worker_agent(role: str) -> tuple[object, AgentCard]:
 
 
 async def serve(role: str) -> None:
+    setup_tracing()
     if role == ENTRY_ROLE:
         graph, card = await build_supervisor_agent()
     else:

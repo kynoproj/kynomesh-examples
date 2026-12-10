@@ -5,6 +5,9 @@ description = "A LangGraph supervisor that discovers its worker agents at startu
 requires-python = ">=3.10"
 dependencies = [
     "kynomesh>=0.1.3",
+    "a2a-sdk[telemetry]>=1.4.0",
+    "opentelemetry-sdk>=1.25",
+    "opentelemetry-exporter-otlp-proto-http>=1.25",
     "langchain>=1.0",
     "langgraph>=1.0",
     "langchain-openai>=0.3",
