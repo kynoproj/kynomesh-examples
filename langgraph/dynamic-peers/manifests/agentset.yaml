@@ -17,6 +17,18 @@ spec:
   entry: planner
   driftReload:
     enabled: true
+  templates:
+    agent:
+      brokerContainer:
+        env:
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://jaeger:4318
+          - name: OTEL_TRACES_SAMPLER
+            value: parentbased_traceidratio
+      agentContainer:
+        env:
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://jaeger:4318
   agents:
     - name: planner
       container:
